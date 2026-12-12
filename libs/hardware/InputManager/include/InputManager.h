@@ -40,6 +40,9 @@ class InputManager {
   // work between update() calls.
   bool isDigitalInputPhysicallyActive(bool includeTouch = true) const;
 
+  // Sample the ADC ladder without polling touch or changing debounced button state.
+  bool isAdcLadderPhysicallyPressed();
+
   // Press edge since the previous update().
   bool wasPressed(uint8_t buttonIndex) const;
 
