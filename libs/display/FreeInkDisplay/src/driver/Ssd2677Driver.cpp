@@ -583,6 +583,20 @@ bool Ssd2677Driver::displayStripOverOverlayGray(EpdBus& bus, const uint8_t* fb, 
   return true;
 }
 
+// Measured on a Picco (SE0400NQW47) with a gray chart through the sleep image
+// path: dark and light gray at about 0.36 and 0.78 of the way from black to
+// white. The Sticky's glass is not measured and keeps even spacing.
+void Ssd2677Driver::imageGrayLevels(uint8_t levels[4]) const {
+  if (isSticky()) {
+    PanelDriver::imageGrayLevels(levels);
+    return;
+  }
+  levels[0] = 0;
+  levels[1] = 92;
+  levels[2] = 199;
+  levels[3] = 255;
+}
+
 void Ssd2677Driver::deepSleep(EpdBus& bus) {
   _textAa.invalidate();
   _grayPending = _imageRetained = false;  // no strip over a sleeping controller; begin() re-inits anyway
